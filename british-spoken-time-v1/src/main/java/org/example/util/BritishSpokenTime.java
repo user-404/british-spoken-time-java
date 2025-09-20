@@ -53,14 +53,14 @@ public class BritishSpokenTime {
         LocalTime time = LocalTime.parse(timeStr, DateTimeFormatter.ofPattern("HH:mm"));
         int hour = time.getHour();
         int minute = time.getMinute();
-        logger.info("given time: {hour} -> "+hour+ " {minute} -> "+minute);
+//        logger.info("given time: {hour} -> "+hour+ " {minute} -> "+minute);
 
         if (hour == 0 && minute == 0) return "midnight";
         if (hour == 12 && minute == 0) return "noon";
 
         String hourWord = numberToWords.get((hour % 12 == 0) ? 12 : hour % 12);
         String nextHourWord = numberToWords.get(((hour + 1) % 12 == 0) ? 12 : (hour + 1) % 12);
-        logger.info("{hour in word} -> "+hourWord+ " {nextHour in word} -> "+nextHourWord);
+//        logger.info("{hour in word} -> "+hourWord+ " {nextHour in word} -> "+nextHourWord);
 
         if (minute == 0) {
             return hourWord + " o'clock";
