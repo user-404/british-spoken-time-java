@@ -1,7 +1,10 @@
 package org.example.util;
 
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Logger;
 
 public class BritishSpokenTime {
 
@@ -10,6 +13,7 @@ public class BritishSpokenTime {
     }
 
     private static final Map<Integer, String> numberToWords = new HashMap<>();
+    private static final Logger logger = Logger.getLogger(BritishSpokenTime.class.getName());
 
     static {
         numberToWords.put(0, "o'clock");
@@ -43,6 +47,14 @@ public class BritishSpokenTime {
         numberToWords.put(28, "twenty-eight");
         numberToWords.put(29, "twenty-nine");
         numberToWords.put(30, "half");
+    }
+
+    public static String toBritishSpokenForm(String timeStr) {
+        LocalTime time = LocalTime.parse(timeStr, DateTimeFormatter.ofPattern("HH:mm"));
+        int hour = time.getHour();
+        int minute = time.getMinute();
+        logger.info("given time: {hour} -> "+hour+ "{minute} -> "+minute);
+        return "";
     }
 
 
