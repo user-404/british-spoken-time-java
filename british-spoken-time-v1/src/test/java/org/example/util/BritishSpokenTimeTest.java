@@ -23,4 +23,13 @@ public class BritishSpokenTimeTest {
         assertEquals("half past seven", BritishSpokenTime.toBritishSpokenForm("07:30"));
     }
 
+    @Test
+    void testToMinutes() {
+        assertEquals("twenty-five to eight", BritishSpokenTime.toBritishSpokenForm("07:35"));
+        assertEquals("twenty to nine", BritishSpokenTime.toBritishSpokenForm("08:40"));
+        assertEquals("quarter to ten", BritishSpokenTime.toBritishSpokenForm("09:45"));
+        assertEquals("ten to eleven", BritishSpokenTime.toBritishSpokenForm("10:50"));
+        assertEquals("five to twelve", BritishSpokenTime.toBritishSpokenForm("11:55"));
+    }
+
 }
