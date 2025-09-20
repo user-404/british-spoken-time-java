@@ -62,6 +62,20 @@ public class BritishSpokenTime {
         String nextHourWord = numberToWords.get(((hour + 1) % 12 == 0) ? 12 : (hour + 1) % 12);
         logger.info("{hour in word} -> "+hourWord+ " {nextHour in word} -> "+nextHourWord);
 
+        if (minute == 0) {
+            return hourWord + " o'clock";
+        } if (minute == 15 || minute == 30 || minute == 5 || minute == 10 || minute == 20 || minute == 25) {
+            return numberToWords.get(minute) + " past " + hourWord;
+        } if (minute == 35 || minute == 40 || minute == 45 || minute == 50 || minute == 55) {
+            int remaining = 60 - minute;
+            if (remaining == 15) {
+                return "quarter to " + nextHourWord;
+            }
+            else {
+                return numberToWords.get(remaining) + " to " + nextHourWord;
+            }
+        }
+
         return "";
     }
 
