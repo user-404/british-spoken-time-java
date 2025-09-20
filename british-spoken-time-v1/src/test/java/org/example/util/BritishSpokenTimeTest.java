@@ -32,4 +32,10 @@ public class BritishSpokenTimeTest {
         assertEquals("five to twelve", BritishSpokenTime.toBritishSpokenForm("11:55"));
     }
 
+    @Test
+    void testDigitalMinutes() {
+        assertEquals("six thirty-two", BritishSpokenTime.toBritishSpokenForm("06:32"));
+        assertEquals("ten forty-seven", BritishSpokenTime.toBritishSpokenForm("10:47"));
+    }
+
 }
