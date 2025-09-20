@@ -76,8 +76,26 @@ public class BritishSpokenTime {
             }
         }
 
-        return "";
+        return hourWord + " " + getDigitalMinute(minute);
     }
 
-
+    private static String getDigitalMinute(int minute) {
+        if (minute < 20) {
+            return numberToWords.get(minute);
+        }
+        int tens = minute / 10;
+        int ones = minute % 10;
+        String tensWord;
+        switch (tens) {
+            case 2 -> tensWord = "twenty";
+            case 3 -> tensWord = "thirty";
+            case 4 -> tensWord = "forty";
+            case 5 -> tensWord = "fifty";
+            default -> tensWord = "";
+        }
+        return ones == 0 ? tensWord : tensWord + "-" + numberToWords.get(ones);
+    }
 }
+
+
+
